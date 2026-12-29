@@ -44,7 +44,7 @@ export function createSession(userId: string): { token: string; expiresAt: numbe
 export function setSessionCookie(res: Response, token: string, expiresAt: number): void {
   res.cookie(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: config.isProd ? "none" : "lax",
     secure: config.isProd,
     expires: new Date(expiresAt),
     path: "/",
@@ -54,7 +54,7 @@ export function setSessionCookie(res: Response, token: string, expiresAt: number
 export function clearSessionCookie(res: Response): void {
   res.clearCookie(SESSION_COOKIE_NAME, {
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: config.isProd ? "none" : "lax",
     secure: config.isProd,
     path: "/",
   });

@@ -54,7 +54,15 @@ function getIceServers(): RTCIceServer[] {
       // fallback
     }
   }
-  return [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }];
+  return [
+    {
+      urls: [
+        "stun:stun.l.google.com:19302",
+        "stun:stun1.l.google.com:19302",
+        "stun:stun.cloudflare.com:3478",
+      ],
+    },
+  ];
 }
 
 function makeId(prefix: string): string {

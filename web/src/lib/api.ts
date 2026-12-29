@@ -1,7 +1,9 @@
 import type { PublicUser, SecurityStatus, SharedLink } from "./types";
 
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(/\/$/, "");
-export const WS_URL = process.env.NEXT_PUBLIC_WS_URL || "ws://localhost:4000/ws";
+export const WS_URL =
+  process.env.NEXT_PUBLIC_WS_URL ||
+  `${API_URL.replace(/^http/i, "ws")}/ws`;
 
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);

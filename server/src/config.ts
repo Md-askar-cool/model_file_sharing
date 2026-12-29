@@ -46,7 +46,7 @@ export const config = {
   apiUrl: (process.env.API_URL || "http://localhost:4000").replace(/\/$/, ""),
   corsOrigins: (process.env.CORS_ORIGINS || "http://localhost:3000,http://127.0.0.1:3000")
     .split(",")
-    .map((s) => s.trim())
+    .map((s) => s.trim().replace(/\/$/, ""))
     .filter(Boolean),
   trustProxy: parseIntVal(process.env.TRUST_PROXY, 0),
 
