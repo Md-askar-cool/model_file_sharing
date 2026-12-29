@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Builds
+dist/
+.next/
+out/
+build/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Runtime data
+server/data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.enc
+uploads/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
